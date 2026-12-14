@@ -1,48 +1,52 @@
-import React from 'react';
-import './DarkMode.css'
+import React, { useEffect, useState } from 'react';
+import './DarkMode.css';
 
 const DarkMode = () => {
-    let clickedClass = "clicked";
-    const body = document.body;
-    const lightTheme = "light";
-    const darkTheme = "dark";
-    let theme;
-
-    if (localStorage) {
-        theme = localStorage.getItem("theme");
-    }
-
-    if (theme === lightTheme || theme === darkTheme) {
-        body.classList.add(theme);
-    } else {
-        body.classList.add(darkTheme);
-    }
-
-    const switchTheme = (e) => {
-        if (theme === darkTheme) {
-        body.classList.replace(darkTheme, lightTheme);
-        e.target.classList.remove(clickedClass);
-        localStorage.setItem("theme", "light");
-        theme = lightTheme;
-        } else {
-        body.classList.replace(lightTheme, darkTheme);
-        e.target.classList.add(clickedClass);
-        localStorage.setItem("theme", "dark");
-        theme = darkTheme;
+    const [isDark, setIsDark] = useState(() => {
+        try {
+            const saved = localStorage.getItem('theme');
+            return saved !== 'light';
+        } catch {
+            return true;
         }
+    });
+
+    useEffect(() => {
+        const body = document.body;
+        if (isDark) {
+            body.classList.remove('light');
+            body.classList.add('dark');
+        } else {
+            body.classList.remove('dark');
+            body.classList.add('light');
+        }
+        try {
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch {
+            // Ignore storage restrictions
+        }
+    }, [isDark]);
+
+    const switchTheme = () => {
+        setIsDark((prev) => !prev);
     };
+
     return (
         <div>
-            <div    
-                    className={theme === "dark" ? clickedClass : ""}
-                    id="darkMode"
-                    onClick={(e) => switchTheme(e)}
-                >
-                <span><i className="fas fa-sun"></i></span>
-                <span><i className="fas fa-moon"></i></span>
-            </div>
+            <button
+                type="button"
+                className={isDark ? 'clicked' : ''}
+                id="darkMode"
+                onClick={switchTheme}
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                aria-pressed={isDark}
+                title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+                <span><i className="fas fa-sun" aria-hidden="true"></i></span>
+                <span><i className="fas fa-moon" aria-hidden="true"></i></span>
+            </button>
         </div>
     );
 };
 
-export default DarkMode;
+export default React.memo(DarkMode);

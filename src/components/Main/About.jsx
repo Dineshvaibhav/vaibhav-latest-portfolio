@@ -50,7 +50,7 @@ const About = () => (
                         </p>
                     </li>
                     <li>
-                        <p><span>Email: </span> dineshvaibhav@gmail.com</p>
+                        <p><span>Email: </span> vaibhavdinesh54@gmail.com</p>
                     </li>
                     <li>
                         <p>

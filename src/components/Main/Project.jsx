@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import '../../pages/Project/ProjectPage.css';
 import { Link } from 'react-router-dom';
 import { ButtomGet } from '../ButtomGet/ButtomGet';
@@ -16,6 +16,18 @@ import { Pagination, Autoplay } from 'swiper';
 const proyectImg = require.context('../../img', true);
 
 const Project = () => {
+    const [activeFeedback, setActiveFeedback] = useState('');
+
+    useEffect(() => {
+        if (!activeFeedback) return;
+        const timer = setTimeout(() => setActiveFeedback(''), 2600);
+        return () => clearTimeout(timer);
+    }, [activeFeedback]);
+
+    const handleDemoClick = (projectTitle) => {
+        setActiveFeedback(`Opening ${projectTitle} live demo...`);
+    };
+
     return (
         <section className="proyectos" id="proyectos">
             <h2 className="heading">
@@ -24,6 +36,13 @@ const Project = () => {
                     defaultMessage='Projects'
                 />
             </h2>
+
+            {activeFeedback && (
+                <div style={{ textAlign: 'center', marginBottom: '2rem' }} role="status" aria-live="polite">
+                    <span className="ui-feedback-pill">{activeFeedback}</span>
+                </div>
+            )}
+
             <div className="proyect-site" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
                 <Swiper
                     spaceBetween={30}
@@ -72,7 +91,15 @@ const Project = () => {
                                 <span> -</span> HTML
                                 <span> -</span> CSS
                             </p>
-                            <a href="https://ai-interview-coach-ten-mu.vercel.app/" className="custom-btn btn" target="_blank" rel="noopener noreferrer"><span>Live Demo</span></a>
+                            <a
+                                href="https://ai-interview-coach-ten-mu.vercel.app/"
+                                className="custom-btn btn"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => handleDemoClick('AI Interview Coach')}
+                            >
+                                <span>Live Demo</span>
+                            </a>
                         </div>
                     </SwiperSlide>
 
@@ -95,7 +122,15 @@ const Project = () => {
                                 <span> -</span> HTML
                                 <span> -</span> CSS
                             </p>
-                            <a href="https://expense-tracker-theta-one-16.vercel.app/" className="custom-btn btn" target="_blank" rel="noopener noreferrer"><span>Live Demo</span></a>
+                            <a
+                                href="https://expense-tracker-theta-one-16.vercel.app/"
+                                className="custom-btn btn"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => handleDemoClick('Expense Tracker')}
+                            >
+                                <span>Live Demo</span>
+                            </a>
                         </div>
                     </SwiperSlide>
 
@@ -118,7 +153,15 @@ const Project = () => {
                                 <span> -</span> Node.js
                                 <span> -</span> React
                             </p>
-                            <a href="https://github.com/Dineshvaibhav/nova-ai-autonomous-platform" className="custom-btn btn-codigo" target="_blank" rel="noopener noreferrer">Repository</a>
+                            <a
+                                href="https://nova-ai-autonomous-platform.vercel.app/"
+                                className="custom-btn btn"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => handleDemoClick('Nova AI Autonomous Platform')}
+                            >
+                                <span>Live Demo</span>
+                            </a>
                         </div>
                     </SwiperSlide>
                 </Swiper>

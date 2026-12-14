@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './ProjectPage.css';
 
 /* Modal */
@@ -23,9 +23,11 @@ const PROJECTS = [
     image: './proyecto-app-18.png',
     previewImage: './proyecto-app-18-com.png',
     summaryId: 'projects-info-1-p1',
-    summaryDefault: 'AI-powered interview preparation platform designed to help candidates practice technical and behavioral questions.',
+    summaryDefault:
+      'AI-powered interview preparation platform designed to help candidates practice technical and behavioral questions.',
     detailsId: 'projects-info-1-p2',
-    detailsDefault: 'Built with an intuitive, responsive UI that streamlines mock interview workflows, question tracking, and structured self-evaluation.',
+    detailsDefault:
+      'Built with an intuitive, responsive UI that streamlines mock interview workflows, question tracking, and structured self-evaluation.',
     linkLabel: 'Live Demo',
     linkUrl: 'https://ai-interview-coach-ten-mu.vercel.app/',
     tech: [
@@ -41,9 +43,11 @@ const PROJECTS = [
     image: './proyecto-app-17.png',
     previewImage: './proyecto-app-17-com.png',
     summaryId: 'projects-info-2-p1',
-    summaryDefault: 'Personal finance and expense management web application for tracking income, spending categories, and budgets.',
+    summaryDefault:
+      'Personal finance and expense management web application for tracking income, spending categories, and budgets.',
     detailsId: 'projects-info-2-p2',
-    detailsDefault: 'Features clean state-driven transaction updates, clear balance summaries, and a responsive layout built for everyday usability.',
+    detailsDefault:
+      'Features clean state-driven transaction updates, clear balance summaries, and a responsive layout built for everyday usability.',
     linkLabel: 'Live Demo',
     linkUrl: 'https://expense-tracker-theta-one-16.vercel.app/',
     tech: [
@@ -59,11 +63,13 @@ const PROJECTS = [
     image: './proyecto-app-13.jpg',
     previewImage: './proyecto-app-13.jpg',
     summaryId: 'projects-info-3-p1',
-    summaryDefault: 'Autonomous AI platform engineered for intelligent task execution and multi-step workflow orchestration.',
+    summaryDefault:
+      'Autonomous AI platform engineered for intelligent task execution and multi-step workflow orchestration.',
     detailsId: 'projects-info-3-p2',
-    detailsDefault: 'Combines TypeScript and JavaScript across a React front-end and Node.js back-end to power modular, scalable AI automation.',
-    linkLabel: 'GitHub',
-    linkUrl: 'https://github.com/Dineshvaibhav/nova-ai-autonomous-platform',
+    detailsDefault:
+      'Combines TypeScript and JavaScript across a React front-end and Node.js back-end to power modular, scalable AI automation.',
+    linkLabel: 'Live Demo',
+    linkUrl: 'https://nova-ai-autonomous-platform.vercel.app/',
     tech: [
       { name: 'JavaScript', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-plain.svg' },
       { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
@@ -75,6 +81,34 @@ const PROJECTS = [
 
 const ProjectPage = () => {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [feedbackMessage, setFeedbackMessage] = useState('');
+  const [copiedId, setCopiedId] = useState(null);
+
+  useEffect(() => {
+    if (!feedbackMessage) return;
+    const timer = setTimeout(() => setFeedbackMessage(''), 2800);
+    return () => clearTimeout(timer);
+  }, [feedbackMessage]);
+
+  const handleOpenProject = (project) => {
+    setSelectedProject(project);
+    setFeedbackMessage(`Viewing details: ${project.title}`);
+  };
+
+  const handleLiveDemoClick = (project) => {
+    setFeedbackMessage(`Opening ${project.title} live demo...`);
+  };
+
+  const handleCopyLink = async (project) => {
+    try {
+      await navigator.clipboard.writeText(project.linkUrl);
+      setCopiedId(project.id);
+      setFeedbackMessage(`Copied ${project.title} URL!`);
+      setTimeout(() => setCopiedId(null), 2200);
+    } catch {
+      setFeedbackMessage('Copy failed — please copy the link manually.');
+    }
+  };
 
   return (
     <div>
@@ -85,11 +119,14 @@ const ProjectPage = () => {
       <main>
         <section className="proyectos mas-proyect" id="proyectos">
           <h1 className="heading" data-section="Nav" data-value="projects">
-            <FormattedMessage
-              id='projects'
-              defaultMessage='Projects'
-            />
+            <FormattedMessage id="projects" defaultMessage="Projects" />
           </h1>
+
+          {feedbackMessage && (
+            <div style={{ textAlign: 'center', marginBottom: '2rem' }} role="status" aria-live="polite">
+              <span className="ui-feedback-pill">{feedbackMessage}</span>
+            </div>
+          )}
         </section>
 
         <section className="projects__grid">
@@ -98,7 +135,7 @@ const ProjectPage = () => {
               <button
                 type="button"
                 className="project-card__thumb"
-                onClick={() => setSelectedProject(project)}
+                onClick={() => handleOpenProject(project)}
                 aria-label={`View details for ${project.title}`}
               >
                 <img
@@ -124,13 +161,14 @@ const ProjectPage = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="custom-btn btn"
+                    onClick={() => handleLiveDemoClick(project)}
                   >
                     <span>{project.linkLabel}</span>
                   </a>
                   <button
                     type="button"
                     className="custom-btn btn-codigo"
-                    onClick={() => setSelectedProject(project)}
+                    onClick={() => handleOpenProject(project)}
                   >
                     Details
                   </button>
@@ -154,7 +192,9 @@ const ProjectPage = () => {
                 <img src={proyectsImg(selectedProject.previewImage)} alt={selectedProject.title} />
               </div>
               <div className="eins-modal-text">
-                <p><strong>{selectedProject.title}</strong></p>
+                <p>
+                  <strong>{selectedProject.title}</strong>
+                </p>
                 <p>
                   <FormattedMessage
                     id={selectedProject.summaryId}
@@ -169,16 +209,26 @@ const ProjectPage = () => {
                 </p>
                 <div className="eins-modal-text-2">
                   <span>{selectedProject.linkLabel}:</span>{' '}
-                  <a href={selectedProject.linkUrl} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={selectedProject.linkUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => handleLiveDemoClick(selectedProject)}
+                  >
                     {selectedProject.linkUrl}
                   </a>
+                  <button
+                    type="button"
+                    className="custom-btn btn-codigo"
+                    style={{ marginLeft: '1rem', minHeight: '3.4rem', padding: '0.5rem 1.2rem' }}
+                    onClick={() => handleCopyLink(selectedProject)}
+                  >
+                    {copiedId === selectedProject.id ? 'Copied!' : 'Copy URL'}
+                  </button>
                 </div>
                 <div className="eins-modal-text-3">
                   <span>
-                    <FormattedMessage
-                      id='projects-tec'
-                      defaultMessage='Used technology:'
-                    />
+                    <FormattedMessage id="projects-tec" defaultMessage="Used technology:" />
                   </span>
                   <div className="eins-modal-tec">
                     {selectedProject.tech.map((item) => (

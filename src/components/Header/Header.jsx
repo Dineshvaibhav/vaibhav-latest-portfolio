@@ -11,57 +11,97 @@ import DarkMode from '../DarkMode/DarkMode';
 
 /* Language */
 import { FormattedMessage } from "react-intl";
+import { useHeaderNav } from './useHeaderNav';
 
 const Header = () => {
-    const menuDesplegable = () => {
-        let navbar = document.querySelector('.navbar');
-        navbar.classList.toggle("activar");
-
-        window.onscroll = () => {
-            if (window.scrollY > 0) {
-                document.querySelector(".site-header").classList.add("activar");
-            } else {
-                document.querySelector(".site-header").classList.remove("activar");
-            }
-
-            navbar.classList.remove("activar");
-        };
-    };
+    const { isMenuOpen, isScrolled, toggleMenu, closeMenu } = useHeaderNav();
 
     return (
-        <header className="site-header">
-            <div id="menu-btn" className="fas fa-bars" onClick={menuDesplegable}></div>
+        <header className={`site-header${isScrolled ? ' activar' : ''}`}>
+            <button
+                type="button"
+                id="menu-btn"
+                className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`}
+                onClick={toggleMenu}
+                aria-expanded={isMenuOpen}
+                aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            />
 
-            <NavLink className="logo" to="/">
+            <NavLink className="logo" to="/" onClick={closeMenu}>
                 <p>Dinesh <span>Vaibhav</span></p>
             </NavLink>
 
-            <nav className="navbar">
-                <Link to="inicio" spy={true} offset={-150} href="#inicio">
+            <nav className={`navbar${isMenuOpen ? ' activar' : ''}`} aria-label="Main navigation">
+                <Link
+                    activeClass="active-link"
+                    to="inicio"
+                    spy={true}
+                    smooth={true}
+                    duration={500}
+                    offset={-100}
+                    href="#inicio"
+                    onClick={closeMenu}
+                >
                     <FormattedMessage
                         id='home'
                         defaultMessage='Home'
                     />
                 </Link>
-                <Link to="sobre-mi" spy={true} offset={-150} href="#sobre-mi">
+                <Link
+                    activeClass="active-link"
+                    to="sobre-mi"
+                    spy={true}
+                    smooth={true}
+                    duration={500}
+                    offset={-100}
+                    href="#sobre-mi"
+                    onClick={closeMenu}
+                >
                     <FormattedMessage
                         id='about'
                         defaultMessage='About me'
                     />
                 </Link>
-                <Link to="servicios" spy={true} offset={-150} href="#servicios">
+                <Link
+                    activeClass="active-link"
+                    to="servicios"
+                    spy={true}
+                    smooth={true}
+                    duration={500}
+                    offset={-100}
+                    href="#servicios"
+                    onClick={closeMenu}
+                >
                     <FormattedMessage
                         id='services'
                         defaultMessage='Services'
                     />
                 </Link>
-                <Link to="proyectos" spy={true} offset={-150} href="#proyectos">
+                <Link
+                    activeClass="active-link"
+                    to="proyectos"
+                    spy={true}
+                    smooth={true}
+                    duration={500}
+                    offset={-100}
+                    href="#proyectos"
+                    onClick={closeMenu}
+                >
                     <FormattedMessage
                         id='projects'
                         defaultMessage='Projects'
                     />
                 </Link>
-                <Link to="contactos" spy={true} offset={-150} href="#contactos">
+                <Link
+                    activeClass="active-link"
+                    to="contactos"
+                    spy={true}
+                    smooth={true}
+                    duration={500}
+                    offset={-100}
+                    href="#contactos"
+                    onClick={closeMenu}
+                >
                     <FormattedMessage
                         id='contact'
                         defaultMessage='Contact'
