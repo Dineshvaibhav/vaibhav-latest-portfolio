@@ -1,0 +1,52 @@
+{
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "services": "Servicios",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+
+    "greeting": "Hola",
+    "name": "Dinesh Vaibhav",
+    "rol": "Estudiante de último año de B.Tech IT | Desarrollador Web Full-Stack | Constructor de Soluciones IA",
+
+    "im": "Quién soy",
+    "description": "Mi nombre es Dinesh Vaibhav — Estudiante de último año de B.Tech IT y Desarrollador Web Full-Stack.",
+    "my-description": "Con 4 años de experiencia práctica en diseño web y desarrollo full-stack, construyo productos prácticos de IA y web como AI Interview Coach, Expense Tracker y Nova AI Autonomous Platform, combinando diseño UI/UX y ejecución técnica con visión de desarrollo de negocios.",
+    "btn-know-more": "Leer más",
+    "tools": "Herramientas",
+
+    "service-design": "Diseño UI/UX y Web",
+    "service-design-info": "Diseño de interfaces web limpias, responsivas y centradas en el usuario con jerarquía visual clara e interacciones fluidas.",
+    "service-development": "Desarrollo Web Full-Stack",
+    "service-development-info": "Construcción de aplicaciones web rápidas y escalables desde interfaces en React hasta APIs back-end en Node.js y Express.",
+    "service-ai": "Soluciones e Integraciones de IA",
+    "service-ai-info": "Desarrollo de funcionalidades prácticas con IA, flujos autónomos y asistentes inteligentes adaptados a necesidades reales.",
+    "service-strategy": "Estrategia de Producto y Negocio",
+    "service-strategy-info": "Uniendo ejecución técnica con pensamiento de desarrollo de negocios para convertir ideas en productos listos para el mercado.",
+
+    "btn-more-projects": "Más proyectos",
+
+    "contact-info": "Contáctame por: ",
+
+    "footer-info": "Página creada por Dinesh Vaibhav",
+
+    "about-info-1": "Hola, soy Dinesh Vaibhav, estudiante de último año de B.Tech en Tecnología de la Información con 4 años de experiencia práctica en diseño web y desarrollo full-stack.",
+    "about-info-2": "Mi enfoque se centra en construir aplicaciones web y de IA prácticas — incluyendo AI Interview Coach, Expense Tracker y Nova AI Autonomous Platform — con React, JavaScript, TypeScript, Node.js y Express.",
+    "about-info-3": "Además de la ingeniería, aporto una mentalidad de desarrollo de negocios, combinando diseño UI/UX y ejecución técnica sólida con valor para el usuario y crecimiento medible.",
+    "btn-cv": "Descargar CV",
+    "about-skills-1": "4 años de experiencia práctica creando marcado semántico y accesible para aplicaciones web modernas.",
+    "about-skills-2": "4 años de experiencia creando diseños responsivos, animaciones y sistemas UI/UX pulidos.",
+    "about-skills-3": "Lenguaje principal en mis proyectos front-end y full-stack para experiencias interactivas e integración de APIs.",
+    "about-skills-4": "Utilizado para organizar hojas de estilo escalables y mantenibles con variables y mixins modulares.",
+    "about-skills-7": "Biblioteca principal de front-end para construir SPAs basadas en componentes y productos web impulsados por IA.",
+    "about-skills-8": "Entorno de ejecución JavaScript multiplataforma que utilizo para servicios back-end escalables y flujos de automatización.",
+    "about-skills-9": "Framework web minimalista de Node.js que utilizo para estructurar APIs REST, rutas y lógica de servidor.",
+
+    "projects-tec": "Tecnologías utilizadas:",
+    "projects-info-1-p1": "Plataforma de preparación para entrevistas impulsada por IA para practicar preguntas técnicas y conductuales.",
+    "projects-info-1-p2": "Construida con una interfaz intuitiva y responsiva que agiliza simulacros de entrevista, seguimiento y autoevaluación.",
+    "projects-info-2-p1": "Aplicación web de finanzas personales y gestión de gastos para registrar ingresos, categorías y presupuestos.",
+    "projects-info-2-p2": "Incluye actualización fluida de transacciones, resúmenes claros de saldo y un diseño responsivo.",
+    "projects-info-3-p1": "Plataforma de IA autónoma diseñada para la ejecución inteligente de tareas y orquestación de flujos.",
+    "projects-info-3-p2": "Combina TypeScript y JavaScript en un front-end con React y back-end con Node.js para automatización escalable."
+}

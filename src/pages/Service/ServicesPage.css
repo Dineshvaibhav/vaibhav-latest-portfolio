@@ -1,0 +1,70 @@
+/********************** Servicios **********************/
+
+.service-page {
+    min-height: calc(100vh - 12rem);
+}
+
+.servicios .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    max-width: 100rem;
+    margin: 0 auto 3rem auto;
+    text-align: center;
+}
+
+.servicios .row .columns {
+    box-shadow: var(--box-shadow);
+    border: var(--borde);
+    border-bottom: 1rem solid var(--white);
+    margin: 0;
+    padding: 3.5rem 2.5rem;
+    align-items: center;
+    justify-content: flex-start;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.servicios .row .columns:hover {
+    background: var(--black);
+    color: var(--light-color);
+    border-bottom: 1rem solid var(--black);
+    transform: translateY(-4px);
+}
+
+.servicios .row i {
+    font-size: 3.2rem;
+    margin-bottom: 2rem;
+    color: var(--black);
+}
+
+.servicios .row .columns h3 {
+    color: var(--black);
+    margin-bottom: 1.4rem;
+    text-transform: none;
+}
+
+.servicios .row .columns p {
+    margin-bottom: 0;
+    text-transform: none;
+}
+
+.servicios .row .columns:hover i {
+    color: var(--light-color);
+}
+
+.servicios .row .columns:hover h3 {
+    color: var(--white);
+}
+
+/********************** Media Q **********************/
+
+@media (max-width: 760px) {
+    .servicios .row {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .servicios .row .columns {
+        padding: 3rem 2rem;
+    }
+}
