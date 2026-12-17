@@ -133,7 +133,7 @@ const About = () => (
                         <h5>Figma</h5>
                     </div>
                     <div>
-                        <img alt="VS Code" className="icons-skils" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Visual_Studio_Code_1.18_icon.svg/1200px-Visual_Studio_Code_1.18_icon.svg.png" title="Visual Studio Code" />
+                        <img alt="VS Code" className="icons-skils" src="https://api.iconify.design/logos/visual-studio-code.svg" title="Visual Studio Code" />
                         <h5>VS Code</h5>
                     </div>
                     <div>
