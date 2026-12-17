@@ -20,10 +20,10 @@ const Footer = () => {
                     <p>&copy; {fecha} Dinesh Vaibhav. All Rights Reserved.</p>
                 </div>
                 <div className="redes-sociales">
-                    <a href="mailto:dineshvaibhav@gmail.com" aria-label="Mail"><i className="fas fa-envelope"></i></a>
+                    <a href="mailto:vaibhavdinesh54@gmail.com" aria-label="Mail"><i className="fas fa-envelope"></i></a>
                     <a href="https://github.com/Dineshvaibhav" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i className="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/dineshvaibhav/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i className="fab fa-linkedin"></i></a>
-                    <a href="https://www.instagram.com/dineshvaibhav/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/dinesh-vaibhav-s/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i className="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/dineshvaibhav6/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
                 </div>
             </div>
         </footer>

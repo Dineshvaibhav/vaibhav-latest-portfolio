@@ -6,7 +6,7 @@ import Typewriter from '../Typewriter/Typewriter';
 import { FormattedMessage } from 'react-intl';
 
 const CONTACT_CHANNELS = ['Mail', 'GitHub', 'LinkedIn', 'Instagram'];
-const EMAIL_ADDRESS = 'dineshvaibhav@gmail.com';
+const EMAIL_ADDRESS = 'vaibhavdinesh54@gmail.com';
 
 const Contact = () => {
     const [statusMsg, setStatusMsg] = useState('');
@@ -95,7 +95,7 @@ const Contact = () => {
                     </div>
                 </a>
                 <a
-                    href="https://www.linkedin.com/in/dineshvaibhav/"
+                    href="https://www.linkedin.com/in/dinesh-vaibhav-s/"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-aos="zoom-in"
@@ -114,7 +114,7 @@ const Contact = () => {
                     </div>
                 </a>
                 <a
-                    href="https://www.instagram.com/dineshvaibhav/"
+                    href="https://www.instagram.com/dineshvaibhav6/"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-aos="zoom-in"
@@ -134,10 +134,10 @@ const Contact = () => {
                 </a>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: '2.4rem' }}>
+            <div className="copy-email-wrap">
                 <button
                     type="button"
-                    className="custom-btn btn-codigo"
+                    className="custom-btn btn-codigo copy-email-btn"
                     onClick={handleCopyEmail}
                 >
                     {copiedEmail ? 'Email Copied!' : `Copy ${EMAIL_ADDRESS}`}

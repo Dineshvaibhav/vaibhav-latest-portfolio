@@ -7,10 +7,11 @@
     z-index: 10;
 }
 
-.contactos{
+.contactos {
     margin-top: 3rem;
     position: relative;
     z-index: 10;
+    padding-bottom: 3rem;
 }
 
 .contactos .titulo {
@@ -19,27 +20,32 @@
     margin-bottom: 4rem;
     color: var(--light-color-white);
     text-transform: none;
+    text-align: center;
 }
 
-
-.contactos .site-contacto{
+.contactos .site-contacto {
     font-weight: bold;
     color: var(--black);
     font-style: normal;
     font-size: 2.3rem;
 }
 
+body.dark .contactos .site-contacto {
+    color: #ffffff;
+}
 
-.icons{
+.icons {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    margin: 6rem 0;
+    gap: 5rem 4rem;
+    margin: 5rem 0;
     position: relative;
     z-index: 10;
 }
-.icons a{
-    margin: 5rem 3rem;
+
+.icons a {
+    margin: 0;
     text-decoration: none;
     color: #fff;
     display: block;
@@ -48,15 +54,18 @@
     pointer-events: auto;
     cursor: pointer;
 }
-.icons a .layer{
+
+.icons a .layer {
     width: 7rem;
     height: 7rem;
     transition: transform 0.3s;
 }
-.icons a:hover .layer{
+
+.icons a:hover .layer {
     transform: rotate(-35deg) skew(20deg);
 }
-.icons a .layer span{
+
+.icons a .layer span {
     position: absolute;
     top: 0;
     left: 0;
@@ -66,97 +75,178 @@
     border-radius: 5px;
     transition: all 0.3s;
 }
-.icons a .layer span.fab{
+
+.icons a .layer span.fab {
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 4rem;
     line-height: 55px;
 }
-.icons a:hover .layer span:nth-child(1){
+
+.icons a:hover .layer span:nth-child(1) {
     opacity: 0.2;
 }
-.icons a:hover .layer span:nth-child(2){
+
+.icons a:hover .layer span:nth-child(2) {
     opacity: 0.4;
     transform: translate(5px, -5px);
 }
-.icons a:hover .layer span:nth-child(3){
+
+.icons a:hover .layer span:nth-child(3) {
     opacity: 0.6;
     transform: translate(10px, -10px);
 }
-.icons a:hover .layer span:nth-child(4){
+
+.icons a:hover .layer span:nth-child(4) {
     opacity: 0.8;
     transform: translate(15px, -15px);
 }
-.icons a:hover .layer span:nth-child(5){
+
+.icons a:hover .layer span:nth-child(5) {
     opacity: 1;
     transform: translate(20px, -20px);
 }
+
 .icons a:nth-child(1) .layer span,
-.icons a:nth-child(1) .text{
+.icons a:nth-child(1) .text {
     color: #EA4335;
     border-color: #EA4335;
 }
+
 .icons a:nth-child(2) .layer span,
-.icons a:nth-child(2) .text{
+.icons a:nth-child(2) .text {
     color: #000;
     border-color: #000;
 }
+
+/* Dark mode fix for GitHub icon */
+body.dark .icons a:nth-child(2) .layer span,
+body.dark .icons a:nth-child(2) .text {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
 .icons a:nth-child(3) .layer span,
-.icons a:nth-child(3) .text{
+.icons a:nth-child(3) .text {
     color: #2867B2;
     border-color: #2867B2;
 }
+
 .icons a:nth-child(4) .layer span,
-.icons a:nth-child(4) .text{
+.icons a:nth-child(4) .text {
     color: #E1306C;
     border-color: #E1306C;
 }
 
-.icons a:hover:nth-child(1) .layer span{
+.icons a:hover:nth-child(1) .layer span {
     box-shadow: -1px 1px 3px #EA4335;
 }
-.icons a:hover:nth-child(2) .layer span{
+
+.icons a:hover:nth-child(2) .layer span {
     box-shadow: -1px 1px 3px #333;
 }
-.icons a:hover:nth-child(3) .layer span{
+
+body.dark .icons a:hover:nth-child(2) .layer span {
+    box-shadow: -1px 1px 3px #fff;
+}
+
+.icons a:hover:nth-child(3) .layer span {
     box-shadow: -1px 1px 3px #2867B2;
 }
-.icons a:hover:nth-child(4) .layer span{
+
+.icons a:hover:nth-child(4) .layer span {
     box-shadow: -1px 1px 3px #E1306C;
 }
-.icons a .text{
+
+.icons a .text {
     position: absolute;
     left: 50%;
     bottom: -5px;
     opacity: 0;
-    font-size: 2rem;
+    font-size: 1.8rem;
     font-weight: 600;
     transform: translateX(-50%);
+    white-space: nowrap;
     transition: bottom 0.3s ease, opacity 0.3s ease;
 }
-.icons a:hover .text{
+
+.icons a:hover .text {
     bottom: -35px;
     opacity: 1;
+}
+
+.copy-email-wrap {
+    text-align: center;
+    margin-top: 2.4rem;
+    padding: 0 1.5rem;
+}
+
+.copy-email-btn {
+    max-width: 100%;
+    word-break: break-all;
 }
 
 /********************** Media Q **********************/
 
 @media (max-width: 990px) {
-    .icons a .layer span.fab{
+    .icons a .layer span.fab {
         padding-top: 0;
     }
 }
 
 @media (max-width: 760px) {
-    .icons a .text{
-        bottom: -35px;
+    .contactos .titulo {
+        font-size: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .contactos .site-contacto {
+        font-size: 1.9rem;
+    }
+
+    .icons {
+        gap: 4.5rem 3rem;
+        margin: 4rem 0;
+    }
+
+    .icons a .layer {
+        width: 5.5rem;
+        height: 5.5rem;
+    }
+
+    .icons a .layer span.fab {
+        font-size: 3rem;
+    }
+
+    .icons a .text {
+        bottom: -28px;
         opacity: 1;
+        font-size: 1.4rem;
+    }
+
+    .copy-email-btn {
+        font-size: 1.3rem;
+        padding: 0.9rem 1.4rem;
     }
 }
 
 @media (max-width: 450px) {
-    .icons a{
-        margin: 5rem 2rem;
+    .icons {
+        gap: 4rem 2.5rem;
+    }
+
+    .icons a .layer {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .icons a .layer span.fab {
+        font-size: 2.6rem;
+    }
+
+    .copy-email-btn {
+        font-size: 1.2rem;
+        padding: 0.8rem 1.2rem;
     }
 }

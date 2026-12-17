@@ -43,10 +43,10 @@ const Content = () => (
                 </p>
 
                 <div className="redes-sociales">
-                    <a href="mailto:dineshvaibhav@gmail.com" aria-label="Mail" data-aos="fade-up" data-aos-delay="250"><i className="fas fa-envelope"></i></a>
+                    <a href="mailto:vaibhavdinesh54@gmail.com" aria-label="Mail" data-aos="fade-up" data-aos-delay="250"><i className="fas fa-envelope"></i></a>
                     <a href="https://github.com/Dineshvaibhav" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-aos="fade-up" data-aos-delay="300"><i className="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/dineshvaibhav/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-aos="fade-up" data-aos-delay="350"><i className="fab fa-linkedin"></i></a>
-                    <a href="https://www.instagram.com/dineshvaibhav/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-aos="fade-up" data-aos-delay="400"><i className="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/dinesh-vaibhav-s/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-aos="fade-up" data-aos-delay="350"><i className="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/dineshvaibhav6" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-aos="fade-up" data-aos-delay="400"><i className="fab fa-instagram"></i></a>
                 </div>
                 <div className="wrapper">
                     <a className="button" href="mailto:dineshvaibhav@gmail.com" data-aos="fade-up" data-aos-delay="250">
